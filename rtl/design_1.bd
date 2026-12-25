@@ -1,0 +1,330 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x65859A8A9E365AAE",
+      "device": "xc7a35ticsg324-1L",
+      "gen_directory": "../../../../PWM33.gen/sources_1/bd/design_1",
+      "name": "design_1",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2022.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "clk_wiz_0": "",
+      "top_module_0": ""
+    },
+    "ports": {
+      "btn_0": {
+        "direction": "I",
+        "left": "3",
+        "right": "0"
+      },
+      "led_status_0": {
+        "direction": "O",
+        "left": "2",
+        "right": "0"
+      },
+      "pwm_ja_0": {
+        "direction": "O"
+      },
+      "pwm_out_0": {
+        "direction": "O"
+      },
+      "sw_0": {
+        "direction": "I",
+        "left": "3",
+        "right": "0"
+      },
+      "sys_clk_0": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "ASSOCIATED_RESET": {
+            "value": "sys_rst_n_0",
+            "value_src": "default"
+          },
+          "CLK_DOMAIN": {
+            "value": "design_1_sys_clk_0",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "sys_rst_n_0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      },
+      "vga_b_0": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
+      },
+      "vga_g_0": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
+      },
+      "vga_hsync_0": {
+        "direction": "O"
+      },
+      "vga_r_0": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
+      },
+      "vga_vsync_0": {
+        "direction": "O"
+      }
+    },
+    "components": {
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "xci_name": "design_1_clk_wiz_0_0",
+        "xci_path": "ip\\design_1_clk_wiz_0_0\\design_1_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "parameters": {
+          "CLKOUT1_JITTER": {
+            "value": "319.783"
+          },
+          "CLKOUT1_PHASE_ERROR": {
+            "value": "246.739"
+          },
+          "CLKOUT1_REQUESTED_OUT_FREQ": {
+            "value": "25.175"
+          },
+          "MMCM_CLKFBOUT_MULT_F": {
+            "value": "36.375"
+          },
+          "MMCM_CLKOUT0_DIVIDE_F": {
+            "value": "36.125"
+          },
+          "MMCM_DIVCLK_DIVIDE": {
+            "value": "4"
+          },
+          "PRIM_SOURCE": {
+            "value": "Global_buffer"
+          },
+          "RESET_PORT": {
+            "value": "resetn"
+          },
+          "RESET_TYPE": {
+            "value": "ACTIVE_LOW"
+          }
+        }
+      },
+      "top_module_0": {
+        "vlnv": "xilinx.com:module_ref:top_module:1.0",
+        "xci_name": "design_1_top_module_0_0",
+        "xci_path": "ip\\design_1_top_module_0_0\\design_1_top_module_0_0.xci",
+        "inst_hier_path": "top_module_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "top_module",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "sys_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "sys_rst_n",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_sys_clk_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "clk_vga": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25173010",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "pll_locked": {
+            "direction": "I"
+          },
+          "sys_rst_n": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "sw": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "btn": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "pwm_out": {
+            "direction": "O"
+          },
+          "pwm_ja": {
+            "direction": "O"
+          },
+          "led_status": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "vga_hsync": {
+            "direction": "O"
+          },
+          "vga_vsync": {
+            "direction": "O"
+          },
+          "vga_r": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "vga_g": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "vga_b": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "btn_0_1": {
+        "ports": [
+          "btn_0",
+          "top_module_0/btn"
+        ]
+      },
+      "clk_wiz_0_clk_out1": {
+        "ports": [
+          "clk_wiz_0/clk_out1",
+          "top_module_0/clk_vga"
+        ]
+      },
+      "clk_wiz_0_locked": {
+        "ports": [
+          "clk_wiz_0/locked",
+          "top_module_0/pll_locked"
+        ]
+      },
+      "sw_0_1": {
+        "ports": [
+          "sw_0",
+          "top_module_0/sw"
+        ]
+      },
+      "sys_clk_0_1": {
+        "ports": [
+          "sys_clk_0",
+          "clk_wiz_0/clk_in1",
+          "top_module_0/sys_clk"
+        ]
+      },
+      "sys_rst_n_0_1": {
+        "ports": [
+          "sys_rst_n_0",
+          "clk_wiz_0/resetn",
+          "top_module_0/sys_rst_n"
+        ]
+      },
+      "top_module_0_led_status": {
+        "ports": [
+          "top_module_0/led_status",
+          "led_status_0"
+        ]
+      },
+      "top_module_0_pwm_ja": {
+        "ports": [
+          "top_module_0/pwm_ja",
+          "pwm_ja_0"
+        ]
+      },
+      "top_module_0_pwm_out": {
+        "ports": [
+          "top_module_0/pwm_out",
+          "pwm_out_0"
+        ]
+      },
+      "top_module_0_vga_b": {
+        "ports": [
+          "top_module_0/vga_b",
+          "vga_b_0"
+        ]
+      },
+      "top_module_0_vga_g": {
+        "ports": [
+          "top_module_0/vga_g",
+          "vga_g_0"
+        ]
+      },
+      "top_module_0_vga_hsync": {
+        "ports": [
+          "top_module_0/vga_hsync",
+          "vga_hsync_0"
+        ]
+      },
+      "top_module_0_vga_r": {
+        "ports": [
+          "top_module_0/vga_r",
+          "vga_r_0"
+        ]
+      },
+      "top_module_0_vga_vsync": {
+        "ports": [
+          "top_module_0/vga_vsync",
+          "vga_vsync_0"
+        ]
+      }
+    }
+  }
+}
