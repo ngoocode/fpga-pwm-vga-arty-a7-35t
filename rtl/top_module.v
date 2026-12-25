@@ -1,19 +1,15 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Module Name: top_module
-// Description: He thong May phat xung PWM da tan so + Oscilloscope VGA 640x480@60Hz + OSD
-//////////////////////////////////////////////////////////////////////////////////
 
 module top_module (
-    (* X_INTERFACE_IGNORE = "true" *) input  wire sys_clk,     // 100.000 MHz goc (E3)
-    (* X_INTERFACE_IGNORE = "true" *) input  wire clk_vga,     // 25.175 MHz tu clk_wiz_0/clk_out1
-    (* X_INTERFACE_IGNORE = "true" *) input  wire pll_locked,  // Chan locked tu clk_wiz_0
-    (* X_INTERFACE_IGNORE = "true" *) input  wire sys_rst_n,   // Nut do CK_RST tich cuc thap (C2)
-    input  wire [3:0] sw,          // SW0..SW3: 10% - 20% - 30% - 40%
-    input  wire [3:0] btn,         // BTN0: RUN/HOLD, BTN1: Time/div, BTN2: Freq, BTN3: ON/OFF
-    output wire       pwm_out,     // Ngo ra PWM ra LED LD4 (H5)
-    output wire       pwm_ja,      // Ngo ra PWM ra chan do Pmod JA[0] (G13)
-    output wire [2:0] led_status,  // LD5..LD7: {pwm_en, freq_sel[1:0]}
+    (* X_INTERFACE_IGNORE = "true" *) input  wire sys_clk,
+    (* X_INTERFACE_IGNORE = "true" *) input  wire clk_vga,
+    (* X_INTERFACE_IGNORE = "true" *) input  wire pll_locked,
+    (* X_INTERFACE_IGNORE = "true" *) input  wire sys_rst_n,
+    input  wire [3:0] sw,
+    input  wire [3:0] btn,
+    output wire       pwm_out,
+    output wire       pwm_ja,
+    output wire [2:0] led_status,
     output wire       vga_hsync,
     output wire       vga_vsync,
     output wire [3:0] vga_r,
@@ -21,7 +17,6 @@ module top_module (
     output wire [3:0] vga_b
 );
 
-    // 1. Cau dong bo nha Reset doc lap cho tung mien xung nhip (tranh LUTAR-1)
     wire async_rst = ~pll_locked;
 
     (* ASYNC_REG = "TRUE" *) reg [1:0] rst_sync_100 = 2'b11;
@@ -39,7 +34,6 @@ module top_module (
     end
     wire rst_vga = rst_sync_vga[1];
 
-    // 2. Khoi loc chong doi dung chung bo chia Tick & giai ma dieu khien (100 MHz)
     wire [3:0] duty_step;
     wire [6:0] duty_val;
     wire       run_wave;
@@ -60,7 +54,6 @@ module top_module (
         .pwm_en    (pwm_en)
     );
 
-    // 3. Khoi phat xung PWM da tan so chong rach xung (100 MHz, 0 DSP)
     wire pwm_core_sig;
 
     pwm_gen u_pwm_gen (
@@ -76,7 +69,6 @@ module top_module (
     assign pwm_ja     = pwm_core_sig;
     assign led_status = {pwm_en, freq_sel};
 
-    // 4. Bat tay CDC khep kin 2 chieu (Closed-Loop Toggle Handshake) chuyen 10-bit trang thai sang mien VGA
     wire [9:0] status_100m = {time_sel, pwm_en, run_wave, freq_sel, duty_step};
     reg  [9:0] cdc_hold;
     reg        req_tog;
@@ -118,7 +110,6 @@ module top_module (
         end
     end
 
-    // 5. Khoi dinh thoi chuan VGA 640x480 @ 60Hz (25.175 MHz)
     wire [9:0] x_pos, y_pos;
     wire       video_on;
     wire       vblank_trig;
@@ -134,7 +125,6 @@ module top_module (
         .y_pos       (y_pos)
     );
 
-    // 6. Khoi thu mau song that dung Ping-Pong Simple Dual-Port BRAM (1x RAMB18E1)
     wire [9:0] sample_rd_addr;
     wire       sample_rd_data;
 
@@ -151,7 +141,6 @@ module top_module (
         .rd_data       (sample_rd_data)
     );
 
-    // 7. Khoi ket xuat mat luoi Oscilloscope (khoa Trigger, khong cuon) + OSD chu & so
     vga_render u_vga_render (
         .clk_vga        (clk_vga),
         .rst            (rst_vga),

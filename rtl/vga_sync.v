@@ -1,27 +1,7 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 03.12.2026 12:19:15
-// Design Name: 
-// Module Name: vga_sync
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
 
 module vga_sync (
-    input  wire       clk,          // 25.175 MHz
+    input  wire       clk,
     input  wire       rst,
     output reg        hsync,
     output reg        vsync,

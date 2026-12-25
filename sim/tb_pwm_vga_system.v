@@ -1,44 +1,24 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Module Name: tb_pwm_vga_system
-// Description: Testbench he thong (PWM + VGA) dong bo ten tin hieu 1-1 voi pwm_gen.v:
-//   [1] Nhom PWM Core (u_pwm_gen):
-//       sys_clk, sys_rst_n, freq_sel[1:0], prescale_max[6:0], duty_in[6:0],
-//       duty_shadow[6:0] (Analog bac thang), pwm_cnt[6:0] (Analog rang cua 0..99),
-//       pwm_out, pwm_ja, meas_freq_khz[7:0], meas_duty_pct[7:0]
-//   [2] Nhom Dieu khien: sw[3:0], btn[3:0], led_status[2:0]
-//   [3] Nhom Man hinh VGA (640x480 @ 60 Hz):
-//       clk_vga, pll_locked, vga_hsync, vga_vsync, vga_r[3:0], vga_g[3:0], vga_b[3:0]
-//////////////////////////////////////////////////////////////////////////////////
 
 module tb_pwm_vga_system;
 
-    // =========================================================================
-    // 1. NHOM PWM CORE (Khop dung ten tin hieu trong pwm_gen.v)
-    // =========================================================================
-    reg         sys_clk       = 1'b0; // Xung nhip he thong 100 MHz
-    reg         sys_rst_n     = 1'b0; // Reset he thong (muc thap)
+    reg         sys_clk       = 1'b0;
+    reg         sys_rst_n     = 1'b0;
 
-    wire  [1:0] freq_sel;             // Ma chon tan so: 00=10k, 01=25k, 10=50k, 11=100k
-    wire  [6:0] prescale_max;         // Nguong chia tien tan N_pre theo freq_shadow (99/39/19/9)
-    wire  [6:0] duty_in;              // Duty cai dat tu SW[3:0] sau loc chong doi (0..100 %)
-    wire  [6:0] duty_shadow;          // Thanh ghi dem bong chot cuoi chu ky (Analog -> bac thang)
-    wire  [6:0] pwm_cnt;              // Bo dem buoc 0..99 so sanh pwm_cnt < duty_shadow (Analog -> rang cua)
-    wire        pwm_out;              // Xung vuong PWM ngo ra
-    wire        pwm_ja;               // Xung PWM ra chan do JA0 (dong bo voi pwm_out)
-    reg   [7:0] meas_freq_khz = 8'd0; // Tan so do thuc te tu ngo ra pwm_out (kHz)
-    reg   [7:0] meas_duty_pct = 8'd0; // Duty Cycle do thuc te tu ngo ra pwm_out (%)
+    wire  [1:0] freq_sel;
+    wire  [6:0] prescale_max;
+    wire  [6:0] duty_in;
+    wire  [6:0] duty_shadow;
+    wire  [6:0] pwm_cnt;
+    wire        pwm_out;
+    wire        pwm_ja;
+    reg   [7:0] meas_freq_khz = 8'd0;
+    reg   [7:0] meas_duty_pct = 8'd0;
 
-    // =========================================================================
-    // 2. NHOM DIEU KHIEN (SW / BTN / LED)
-    // =========================================================================
     reg   [3:0] sw            = 4'b0000;
     reg   [3:0] btn           = 4'b0000;
     wire  [2:0] led_status;
 
-    // =========================================================================
-    // 3. NHOM MAN HINH VGA (640x480 @ 60 Hz)
-    // =========================================================================
     reg         clk_vga       = 1'b0;
     reg         pll_locked    = 1'b0;
     wire        vga_hsync;
@@ -47,14 +27,12 @@ module tb_pwm_vga_system;
     wire  [3:0] vga_g;
     wire  [3:0] vga_b;
 
-    // Tao 2 mien xung nhip bat dong bo: 100.000 MHz va 25.173 MHz
     always #5.000 sys_clk = ~sys_clk;
     initial begin
         #1.730;
         forever #19.8625 clk_vga = ~clk_vga;
     end
 
-    // Goi khoi dinh top_module (giu nguyen 14 cong phan cung goc, khong sua RTL)
     top_module u_dut (
         .sys_clk    (sys_clk),
         .clk_vga    (clk_vga),
@@ -72,16 +50,12 @@ module tb_pwm_vga_system;
         .vga_b      (vga_b)
     );
 
-    // Trich doc truc tiep cac tin hieu goc cua khoi u_pwm_gen (khong doi ten)
     assign freq_sel     = u_dut.u_pwm_gen.freq_sel;
     assign prescale_max = u_dut.u_pwm_gen.prescale_max;
     assign duty_in      = u_dut.u_pwm_gen.duty_in;
     assign duty_shadow  = u_dut.u_pwm_gen.duty_shadow;
     assign pwm_cnt      = u_dut.u_pwm_gen.pwm_cnt;
 
-    // -------------------------------------------------------------------------
-    // Bo do kiem thoi gian thuc tan so (kHz) & Duty (%) doc lap tu chan pwm_out
-    // -------------------------------------------------------------------------
     always @(posedge sys_clk) begin : pwm_realtime_monitor
         reg        mon_prev;
         reg        mon_armed;
@@ -127,9 +101,6 @@ module tb_pwm_vga_system;
         end
     end
 
-    // -------------------------------------------------------------------------
-    // Cac tac vu ho tro tu kiem tra (tu dem total_cnt va err_cnt)
-    // -------------------------------------------------------------------------
     task check_eq;
         input [511:0] label;
         input integer actual;
@@ -177,9 +148,6 @@ module tb_pwm_vga_system;
         end
     endtask
 
-    // -------------------------------------------------------------------------
-    // Kich ban mo phong chinh (6 nhom kiem thu: 3-4 muc Duty/tan so, du 0..100%)
-    // -------------------------------------------------------------------------
     initial begin : main_test
         integer total_cnt, err_cnt;
         integer h_clk, p_clk, ja_err;
@@ -197,13 +165,10 @@ module tb_pwm_vga_system;
         $display("  MO PHONG HE THONG PWM + VGA (DONG BO TEN TIN HIEU pwm_gen.v)");
         $display("================================================================");
 
-        // ---------------------------------------------------------------------
-        // 1. KIEM TRA TRANG THAI RESET
-        // ---------------------------------------------------------------------
         $display("\n--- [1] Kiem tra Reset ---");
         pll_locked = 1'b0;
         sys_rst_n  = 1'b0;
-        sw         = 4'b0001; // Cai san 10% duty (SW0 = 10%)
+        sw         = 4'b0001;
         btn        = 4'b0000;
         repeat (10) @(posedge clk_vga); #1;
         check_eq("Reset: pwm_out == 0",   pwm_out,   0, total_cnt, err_cnt);
@@ -214,13 +179,9 @@ module tb_pwm_vga_system;
         check_eq("Reset: vga_hsync == 1", vga_hsync, 1, total_cnt, err_cnt);
         check_eq("Reset: vga_vsync == 1", vga_vsync, 1, total_cnt, err_cnt);
 
-        // Nha Reset
         sys_rst_n  = 1'b1;
         pll_locked = 1'b1;
 
-        // ---------------------------------------------------------------------
-        // 2. KIEM TRA LOC CHONG DOI NHIEU NGAN (CONTACT BOUNCE REJECTION)
-        // ---------------------------------------------------------------------
         $display("\n--- [2] Kiem tra loc chong doi nhieu ngan (< 10 ms) ---");
         #16500000;
         btn = 4'b1100; #2000000;
@@ -229,9 +190,6 @@ module tb_pwm_vga_system;
         btn = 4'b0000; #6000000;
         check_eq("Bounce rejected: led_status stays 3'b111", led_status, 3'b111, total_cnt, err_cnt);
 
-        // ---------------------------------------------------------------------
-        // 3. KIEM TRA 4 TAN SO PWM (MOI TAN SO 3 MUC DUTY, PHU DU SW0..SW3)
-        // ---------------------------------------------------------------------
         $display("\n--- [3A] 100 kHz (prescale_max = 9): 10%%, 50%%, 90%% ---");
         measure_pwm(h_clk, p_clk, ja_err);
         measure_pwm(h_clk, p_clk, ja_err);
@@ -265,7 +223,6 @@ module tb_pwm_vga_system;
         check_eq("10kHz (30%): duty_shadow == 30",     duty_shadow,   30,     total_cnt, err_cnt);
         check_eq("10kHz (30%): meas_duty_pct == 30",   meas_duty_pct, 30,     total_cnt, err_cnt);
 
-        // Buoc chuyen mau 30% -> 60% tai 10 kHz (prescale_max = 99)
         sw = 4'b1010;
         wait (duty_shadow == 7'd60);
         t_demo_30_60 = $time;
@@ -322,9 +279,6 @@ module tb_pwm_vga_system;
         check_eq("50kHz (60%): meas_duty_pct == 60",   meas_duty_pct, 60,     total_cnt, err_cnt);
         check_eq("50kHz (60%): meas_freq_khz == 50",   meas_freq_khz, 50,     total_cnt, err_cnt);
 
-        // ---------------------------------------------------------------------
-        // 4. KIEM TRA VGA 640x480 @ 60Hz, BLANKING, SONG XANH, CHAM RUN & OSD
-        // ---------------------------------------------------------------------
         $display("\n--- [4] Kiem tra VGA Sync, Blanking, Song xanh, Cham RUN & OSD ---");
         t_vga_start = $time;
         $display("[MARKER 3] Quet khung VGA 640x480 @ 60 Hz bat dau tai T = %0t ps", t_vga_start);
@@ -390,9 +344,6 @@ module tb_pwm_vga_system;
         check_eq("VGA OSD top text rendered (>400 px)",        (osd_px > 400), 1, total_cnt, err_cnt);
         check_eq("VGA RUN live dot rendered (32 px)",          live_dot_px, 32, total_cnt, err_cnt);
 
-        // ---------------------------------------------------------------------
-        // 5. KIEM TRA HOLD (50kHz: DONG BANG 60% KHI SW=20%) & KHOA BTN1
-        // ---------------------------------------------------------------------
         $display("\n--- [5] Kiem tra HOLD (50 kHz: dong bang 60%% khi SW=20%%) & khoa BTN1 ---");
         t_hold_start = $time;
         $display("[MARKER 4] Vao che do HOLD (BTN0) & doi SW=20%% tai T = %0t ps", t_hold_start);
@@ -458,9 +409,6 @@ module tb_pwm_vga_system;
         end
         check_eq("BTN1 locked in HOLD: still 3 pulses @ 5us/div", pulse_cnt, 3, total_cnt, err_cnt);
 
-        // ---------------------------------------------------------------------
-        // 6. KIEM TRA CUC TRI 100%, 0% VA CHE DO PWM OFF (50 kHz + BTN3)
-        // ---------------------------------------------------------------------
         $display("\n--- [6] Kiem tra 50 kHz cuc tri Duty 100%%, 0%% va che do PWM OFF ---");
         sw = 4'b1111;
         #16500000;
