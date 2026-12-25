@@ -11,9 +11,9 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="94200.000000 us"></ZoomStartTime>
-      <ZoomEndTime time="94850.000000 us"></ZoomEndTime>
-      <Cursor1Time time="94410.395000 us"></Cursor1Time>
+      <ZoomStartTime time="94210000000 ps"></ZoomStartTime>
+      <ZoomEndTime time="94710000000 ps"></ZoomEndTime>
+      <Cursor1Time time="94410395000 ps"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="185"></NameColumnWidth>
