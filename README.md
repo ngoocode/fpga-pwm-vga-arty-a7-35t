@@ -86,53 +86,46 @@ Mô-đun Digilent Pmod VGA được cắm vào hai cổng `JB` và `JC` trên bo
 ---
 
 #### Trường hợp 1: Tần số `100 kHz`, Duty `50%`, thang `2,5 us/div`
-Gạt `SW3 + SW0` (`50%`), chọn tần số `100 kHz` và thang `2,5 us/div`. Màn hình VGA hiển thị đúng 3 chu kỳ sóng trên 12 ô lưới (`2` ô cao, `2` ô thấp); máy hiện sóng Rigol DS1102E xác nhận tần số `100,0 kHz` tại chân `JA[0]`.
 
 | Màn hình VGA | Máy hiện sóng Rigol DS1102E | Trạng thái kit Arty A7-35T |
 | :---: | :---: | :---: |
 | ![TH1 VGA](images/test/case1_vga.jpg) | ![TH1 Rigol](images/test/case1_rigol.jpg) | ![TH1 Kit](images/test/case1_kit.jpg) |
 
 #### Trường hợp 2: Tần số `10 kHz`, Duty `30%`, thang `25,0 us/div`
-Gạt `SW2` (`30%`), chọn tần số `10 kHz` và thang `25,0 us/div`. Màn hình VGA hiển thị chấm xanh nhịp sống `RUN`, ô `10K` và 3 chu kỳ sóng tỷ lệ `1,2 / 2,8` ô; Rigol DS1102E đo chính xác `10,00 kHz`, `30,00 us`, `30,0%`.
 
 | Màn hình VGA | Máy hiện sóng Rigol DS1102E | Trạng thái kit Arty A7-35T |
 | :---: | :---: | :---: |
 | ![TH2 VGA](images/test/case2_vga.jpg) | ![TH2 Rigol](images/test/case2_rigol.jpg) | ![TH2 Kit](images/test/case2_kit.jpg) |
 
 #### Trường hợp 3: Tần số `25 kHz`, Duty `80%`, thang `10,0 us/div`
-Gạt `SW3 + SW2 + SW0` (`80%`), chọn tần số `25 kHz` và thang `10,0 us/div`. Màn hình VGA hiển thị `DUTY: 80%`, ô `25K` và 3 chu kỳ sóng tỷ lệ `3,2 / 0,8` ô; Rigol DS1102E đo chính xác `25,00 kHz`, `32,00 us`, `80,0%`.
 
 | Màn hình VGA | Máy hiện sóng Rigol DS1102E | Trạng thái kit Arty A7-35T |
 | :---: | :---: | :---: |
 | ![TH3 VGA](images/test/case3_vga.jpg) | ![TH3 Rigol](images/test/case3_rigol.jpg) | ![TH3 Kit](images/test/case3_kit.jpg) |
 
 #### Trường hợp 4: Tần số `50 kHz`, Duty `60%`, thang `5,0 us/div`
-Gạt `SW3 + SW1` (`60%`), chọn tần số `50 kHz` và thang `5,0 us/div`. Màn hình VGA hiển thị 3 chu kỳ sóng tỷ lệ `2,4 / 1,6` ô tại ô `50K`; Rigol DS1102E đo chính xác `50,00 kHz`, `12,00 us`, `60,0%`.
 
 | Màn hình VGA | Máy hiện sóng Rigol DS1102E | Trạng thái kit Arty A7-35T |
 | :---: | :---: | :---: |
 | ![TH4 VGA](images/test/case4_vga.jpg) | ![TH4 Rigol](images/test/case4_rigol.jpg) | ![TH4 Kit](images/test/case4_kit.jpg) |
 
 #### Trường hợp 5: Chế độ đóng băng `HOLD` và khóa nút `BTN1`
-Tại `50 kHz`, thang `5,0 us/div`, nhấn `BTN0` vào chế độ `HOLD` khi dạng sóng ở mức `30%`, sau đó đổi công tắc còn `SW1` (`20%`) và nhấn thử `BTN1`. Sóng trên VGA đóng băng màu vàng cam tại `30%` và giữ nguyên thang `5,0 us/div` (góc trái cập nhật `DUTY: 20%`), trong khi Rigol DS1102E xác nhận ngõ ra thật tại `JA[0]` đã đổi sang `50,00 kHz`, `4,000 us`, `20,0%`.
 
 | Màn hình VGA | Máy hiện sóng Rigol DS1102E | Trạng thái kit Arty A7-35T |
 | :---: | :---: | :---: |
 | ![TH5 VGA](images/test/case5_vga.jpg) | ![TH5 Rigol](images/test/case5_rigol.jpg) | ![TH5 Kit](images/test/case5_kit.jpg) |
 
 #### Trường hợp 6: Cực trị Duty `100%` và đối chiếu cực trị Duty `0%`
-Gạt cả 4 công tắc `SW0..SW3 = ON` (`100%`): mạch tự kích `120 us` vẽ đường xanh lá phẳng mức CAO trên VGA, Rigol DS1102E hiển thị mức DC phẳng xấp xỉ `3,3 V` và đèn `LD4` sáng tối đa. Khi gạt toàn bộ công tắc về `0%`, màn hình VGA hiển thị đường phẳng mức THẤP.
 
 | Màn hình VGA (`100%`) | Máy hiện sóng Rigol DS1102E (`100%`) | Trạng thái kit (`100%`) |
 | :---: | :---: | :---: |
 | ![TH6 VGA 100%](images/test/case6_vga.jpg) | ![TH6 Rigol 100%](images/test/case6_rigol.jpg) | ![TH6 Kit 100%](images/test/case6_kit.jpg) |
 
-*Đối chiếu cực trị Duty `0%` trên màn hình VGA:*
-
-![TH6 bổ sung VGA 0%](images/test/case0_zero_vga.jpg)
+| Màn hình VGA (`0%`) |
+| :---: |
+| ![TH6 bổ sung VGA 0%](images/test/case0_zero_vga.jpg) |
 
 #### Trường hợp 7: Tắt ngõ ra an toàn `PWM OFF` bằng nút `BTN3`
-Giữ nguyên 4 công tắc ở mức `100%` rồi nhấn `BTN3` chuyển sang `PWM OFF`. Trên VGA khung `OFF` chuyển màu đỏ và đường sóng tụt phẳng mức THẤP; Rigol DS1102E xác nhận ngõ ra cắt phẳng về `0 V`; trên kit cả đèn `LD7` và `LD4` tắt hoàn toàn.
 
 | Màn hình VGA | Máy hiện sóng Rigol DS1102E | Trạng thái kit Arty A7-35T |
 | :---: | :---: | :---: |
