@@ -40,7 +40,7 @@ fpga-pwm-vga-arty-a7-35t/
 | Ngoại vi | Chức năng |
 | :--- | :--- |
 | `SW3..SW0` | Cài đặt hệ số lấp đầy Duty Cycle theo tổng trọng số `40% + 30% + 20% + 10%` (`0% – 100%`) |
-| `BTN0` | Chuyển đổi chế độ `RUN` (sóng xanh lá, chấm nhịp chớp) / `HOLD` (đóng băng sóng màu cam) |
+| `BTN0` | Chuyển đổi chế độ `RUN` / `HOLD` |
 | `BTN1` | Chuyển đổi 4 thang thời gian ngang `Time/div`: `2,5 / 5,0 / 10,0 / 25,0 us/div` |
 | `BTN2` | Chuyển đổi 4 tần số PWM: `10 / 25 / 50 / 100 kHz` |
 | `BTN3` | Bật / tắt ngõ ra PWM an toàn (`PWM ON / OFF`) |
