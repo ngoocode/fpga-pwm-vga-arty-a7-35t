@@ -2,7 +2,8 @@
 
 - **Sinh viên thực hiện:** Lê Văn Dương — MSSV: `DT070211`
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Thanh Ngọc
-- **Công cụ & Phần cứng:** Xilinx Vivado 2022.2, Digilent Arty A7-35T, Digilent Pmod VGA, Máy hiện sóng số Rigol DS1102E
+- **Công cụ & Phần cứng:** Xilinx Vivado 2022.2, Digilent Arty A7-35T (`XC7A35TICSG324-1L`), Digilent Pmod VGA (`RGB444`), Máy hiện sóng số Rigol DS1102E
+- **Video demo hoạt động thực tế:** [Xem trên YouTube](https://www.youtube.com/shorts/dp3Hs1GHKlg)
 
 ## 1. Tổng quan thiết kế
 
@@ -40,7 +41,7 @@ fpga-pwm-vga-arty-a7-35t/
 | Ngoại vi | Chức năng |
 | :--- | :--- |
 | `SW3..SW0` | Cài đặt hệ số lấp đầy Duty Cycle theo tổng trọng số `40% + 30% + 20% + 10%` (`0% – 100%`) |
-| `BTN0` | Chuyển đổi chế độ `RUN` / `HOLD` |
+| `BTN0` | Chuyển đổi chế độ `RUN` (sóng xanh lá, chấm nhịp chớp) / `HOLD` (đóng băng sóng màu cam) |
 | `BTN1` | Chuyển đổi 4 thang thời gian ngang `Time/div`: `2,5 / 5,0 / 10,0 / 25,0 us/div` |
 | `BTN2` | Chuyển đổi 4 tần số PWM: `10 / 25 / 50 / 100 kHz` |
 | `BTN3` | Bật / tắt ngõ ra PWM an toàn (`PWM ON / OFF`) |
@@ -72,6 +73,10 @@ Testbench `sim/tb_pwm_vga_system.v` mô phỏng tổng quát các kịch bản h
 ---
 
 ### 4.2. Kiểm thử thực tế trên phần cứng
+
+#### Video demo hoạt động thực tế
+Xem trực tiếp video kiểm thử 4 chế độ (Duty Cycle `SW0–SW3`, chuyển tần số `BTN2` & `Time/div` `BTN1`, đóng băng `HOLD` `BTN0`, bật/tắt `PWM ON/OFF` `BTN3`) trên YouTube:
+- Liên kết YouTube: **[Máy phát xung PWM hiển thị trên VGA và kit Arty A7-35T](https://www.youtube.com/shorts/dp3Hs1GHKlg)**
 
 #### Kết nối Digilent Pmod VGA với kit FPGA Digilent Arty A7-35T
 Mô-đun Digilent Pmod VGA được cắm vào hai cổng `JB` và `JC` trên bo Arty A7-35T để xuất tín hiệu hình ảnh `RGB444` + `HSYNC/VSYNC` ra màn hình VGA; tín hiệu xung PWM thực tế được lấy tại chân `JA[0]` (`G13`) để đo kiểm đối chiếu bằng máy hiện sóng số Rigol DS1102E.
