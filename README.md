@@ -2,7 +2,7 @@
 
 - **Sinh viên thực hiện:** Lê Văn Dương — MSSV: `DT070211`
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Thanh Ngọc
-- **Công cụ & Phần cứng:** Xilinx Vivado 2022.2, Digilent Arty A7-35T, Digilent Pmod VGA, Máy hiện sóng Rigol DS1102E
+- **Công cụ & Phần cứng:** Xilinx Vivado 2022.2, Digilent Arty A7-35T (`XC7A35TICSG324-1L`), Digilent Pmod VGA (`RGB444`), Máy hiện sóng số Rigol DS1102E
 
 ## 1. Tổng quan thiết kế
 
@@ -27,7 +27,7 @@ fpga-pwm-vga-arty-a7-35t/
 │   ├── osd_font.v
 │   └── design_1.bd
 ├── constraints/             # Ràng buộc chân vật lý, IOB và CDC (arty_a7_35t.xdc)
-├── sim/                     # Testbench mô phỏng & 4 tệp cấu hình dạng sóng .wcfg
+├── sim/                     # Testbench mô phỏng hành vi (tb_pwm_vga_system.v)
 ├── bitstream/               # Tệp design_1_wrapper.bit nạp trực tiếp xuống Arty A7-35T
 ├── reports/                 # Báo cáo Utilization, Timing, Power, CDC từ Vivado 2022.2
 └── images/
