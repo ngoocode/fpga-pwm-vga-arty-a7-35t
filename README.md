@@ -2,7 +2,7 @@
 
 - **Sinh viên thực hiện:** Lê Văn Dương — MSSV: `DT070211`
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Thanh Ngọc
-- **Công cụ & Phần cứng:** Xilinx Vivado 2022.2, Digilent Arty A7-35T (`XC7A35TICSG324-1L`), Digilent Pmod VGA (`RGB444`), Máy hiện sóng số Rigol DS1102E
+- **Công cụ & Phần cứng:** Xilinx Vivado 2022.2, Digilent Arty A7-35T, Digilent Pmod VGA, Máy hiện sóng Rigol DS1102E
 
 ## 1. Tổng quan thiết kế
 
