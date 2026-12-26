@@ -29,7 +29,6 @@ fpga-pwm-vga-arty-a7-35t/
 ├── constraints/             # Ràng buộc chân vật lý, IOB và CDC (arty_a7_35t.xdc)
 ├── sim/                     # Testbench mô phỏng hành vi (tb_pwm_vga_system.v)
 ├── bitstream/               # Tệp design_1_wrapper.bit nạp trực tiếp xuống Arty A7-35T
-├── reports/                 # Báo cáo Utilization, Timing, Power, CDC từ Vivado 2022.2
 └── images/
     ├── simulation/          # Ảnh dạng sóng mô phỏng Vivado XSim
     ├── vivado/              # Ảnh Block Design, Utilization, Device, Timing, Power
