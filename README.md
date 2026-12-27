@@ -3,7 +3,8 @@
 - **Sinh viên thực hiện:** Lê Văn Dương — MSSV: `DT070211`
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Thanh Ngọc
 - **Công cụ & Phần cứng:** Xilinx Vivado 2022.2, Digilent Arty A7-35T (`XC7A35TICSG324-1L`), Digilent Pmod VGA (`RGB444`), Máy hiện sóng số Rigol DS1102E
-- **Video demo hoạt động thực tế:** [Xem trên YouTube](https://www.youtube.com/shorts/dp3Hs1GHKlg)
+- **Báo cáo PDF:** [BaoCao_TTCS2_LeVanDuong_DT070211.pdf](report/BaoCao_TTCS2_LeVanDuong_DT070211.pdf)
+- **Video demo hoạt động thực tế:** [Xem trên YouTube](https://www.youtube.com/shorts/dp3Hs1GHKlg) | [Tệp MP4](video/Demo_PWM_VGA_ArtyA7_LeVanDuong_DT070211.mp4)
 
 ## 1. Tổng quan thiết kế
 
@@ -30,6 +31,8 @@ fpga-pwm-vga-arty-a7-35t/
 ├── constraints/             # Ràng buộc chân vật lý, IOB và CDC (arty_a7_35t.xdc)
 ├── sim/                     # Testbench mô phỏng hành vi (tb_pwm_vga_system.v)
 ├── bitstream/               # Tệp design_1_wrapper.bit nạp trực tiếp xuống Arty A7-35T
+├── report/                  # Báo cáo Thực tập cơ sở 2 (BaoCao_TTCS2_LeVanDuong_DT070211.pdf)
+├── video/                   # Video demo hoạt động thực tế (Demo_PWM_VGA_ArtyA7_LeVanDuong_DT070211.mp4)
 └── images/
     ├── simulation/          # Ảnh dạng sóng mô phỏng Vivado XSim
     ├── vivado/              # Ảnh Block Design, Utilization, Device, Timing, Power
