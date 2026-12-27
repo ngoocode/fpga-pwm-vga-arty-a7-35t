@@ -1,6 +1,6 @@
 # Thiết kế máy phát xung PWM và hiển thị dạng sóng trên màn hình VGA trên kit FPGA Digilent Arty A7-35T
 
-- **Sinh viên thực hiện:** Lê Văn Dương — MSSV: `DT070211`
+- **Sinh viên thực hiện:** Lê Văn Dương - MSSV: `DT070211`
 - **Giảng viên hướng dẫn:** ThS. Nguyễn Thanh Ngọc
 - **Công cụ & Phần cứng:** Xilinx Vivado 2022.2, Digilent Arty A7-35T (`XC7A35TICSG324-1L`), Digilent Pmod VGA (`RGB444`), Máy hiện sóng số Rigol DS1102E
 - **Báo cáo PDF:** [BaoCao_TTCS2_LeVanDuong_DT070211.pdf](report/BaoCao_TTCS2_LeVanDuong_DT070211.pdf)
@@ -80,6 +80,7 @@ Testbench `sim/tb_pwm_vga_system.v` mô phỏng tổng quát các kịch bản h
 #### Video demo hoạt động thực tế
 Xem trực tiếp video kiểm thử 4 chế độ (Duty Cycle `SW0–SW3`, chuyển tần số `BTN2` & `Time/div` `BTN1`, đóng băng `HOLD` `BTN0`, bật/tắt `PWM ON/OFF` `BTN3`) trên YouTube:
 - Liên kết YouTube: **[Máy phát xung PWM hiển thị trên VGA và kit Arty A7-35T](https://www.youtube.com/shorts/dp3Hs1GHKlg)**
+- Tệp MP4 trực tiếp trong kho: **[Demo_PWM_VGA_ArtyA7_LeVanDuong_DT070211.mp4](video/Demo_PWM_VGA_ArtyA7_LeVanDuong_DT070211.mp4)**
 
 #### Kết nối Digilent Pmod VGA với kit FPGA Digilent Arty A7-35T
 Mô-đun Digilent Pmod VGA được cắm vào hai cổng `JB` và `JC` trên bo Arty A7-35T để xuất tín hiệu hình ảnh `RGB444` + `HSYNC/VSYNC` ra màn hình VGA; tín hiệu xung PWM thực tế được lấy tại chân `JA[0]` (`G13`) để đo kiểm đối chiếu bằng máy hiện sóng số Rigol DS1102E.
